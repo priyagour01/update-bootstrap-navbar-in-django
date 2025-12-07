@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+<!-- 
+<h2>Contact Us</h2>
+<p>Email: support@example.com</p>
+<p>Phone: +91 99999 88888</p> -->
+{% block content %}
+<h2>Contact Us</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Your Name" required><br><br>
+    <input type="email" name="email" placeholder="Your Email" required><br><br>
+    <textarea name="message" placeholder="Your Message" required></textarea><br><br>
+
+    <button type="submit">Send</button>
+</form>
+
+<hr>
+
+{% if email_data %}
+    <h3>Email Sent Successfully</h3>
+
+    <p><strong>Subject:</strong> {{ email_data.subject }}</p>
+    <p><strong>From:</strong> {{ email_data.from_email }}</p>
+    <p><strong>To:</strong> {{ email_data.to_email }}</p>
+    <p><strong>Date:</strong> {{ email_data.date }}</p>
+    <p><strong>Message:</strong></p>
+    <p>{{ email_data.message }}</p>
+{% endif %}
+
+{% endblock %}
